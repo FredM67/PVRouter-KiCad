@@ -128,6 +128,8 @@ Chaque phase (L1/L2/L3) possède un ensemble identique de composants. La numéro
 | C44 | 10 µF | 0603 | Filtrage de VCC (réseau +3.3V) |
 | C4 | 100 nF | 0603 | Découplage de VCC |
 | C6, C43 | 100 nF | 0603 | Découplage d’AVCC |
+| C46 | 100 nF | 0603 | Découplage de l’écran sur J31 |
+| C50–C55 | DNP | 0402 | Condensateurs facultatifs des entrées ADC, de A0 à A5 dans cet ordre |
 | C5 | 100 nF | 0603 | Découplage d’AREF |
 | C45 | 100 nF | 0603 | Découplage de l’alimentation du RFM69CW (après FB2) |
 | C9 | 100 nF | 0603 | Couplage /DTR → RESET (réinitialisation automatique) |
@@ -231,9 +233,13 @@ Brochage compatible avec les adaptateurs FTDI standard. TXO (données de l'adapt
 | Broche | Signal |
 |--------|--------|
 | 1 | GND |
-| 2 | AVCC |
+| 2 | VCC (+3.3V, JP0) |
 | 3 | SCL |
 | 4 | SDA |
+
+Sur le prototype, J31 utilise la masse numérique GND et VCC en amont de FB1. La tension de la broche 2 dépend de JP0 (3,3 V par défaut, 5 V dans l’autre position). Vérifier la tension admissible de l’écran avant de modifier JP0.
+
+Ne pas monter C50 à C55 pour les mesures de référence. Chaque condensateur relie à GNDA la sortie de sa résistance de 1 kΩ, côté ADC. C54 et C55 se trouvent côté mesure de JP1 et JP2, ce qui les déconnecte du bus I²C en mode OLED. Après un essai avec ces condensateurs, vérifier le temps d’établissement, le déphasage et l’étalonnage avant utilisation.
 
 Le bus I2C est partagé sur les broches A4 (SDA) et A5 (SCL) de l'ATmega328P. En mode triphasé, ces broches sont affectées à la mesure de tension/courant L3 — l'écran OLED n'est alors pas disponible. Le choix est effectué par les cavaliers **JP1** et **JP2**.
 
@@ -307,8 +313,8 @@ Les branches de mesure de tension (L1/L2/L3_SENSING) partent après les fusibles
 |------|---------|-------|
 | +5 V | 5 V | Sortie de PS1 ; UART_EXT broche 3 (mk2Wifi), connecteurs DS18B20, broche 3 de J2–J13 via JP40, entrée de U1 |
 | Sortie de U1 | 3,3 V | Alimente VCC via JP0 (position usine) ; TP41 |
-| VCC (réseau +3.3V) | 3,3 V (5 V si JP0 est déplacé) | ATmega328P, RFM69CW (via FB2), pull-ups, LED40 |
-| AVCC | VCC filtré par FB1 | AVCC de l’ATmega328P, LMV321A, connecteur OLED |
+| VCC (réseau +3.3V) | 3,3 V (5 V si JP0 est déplacé) | ATmega328P, RFM69CW (via FB2), pull-ups, LED40, J31 |
+| AVCC | VCC filtré par FB1 | AVCC de l’ATmega328P, LMV321A |
 | VREF | 1,1 V | Référence interne (AREF) bufferisée par le LMV321A |
 | GND | 0 V | Masse |
 | AGND | 0 V | Masse analogique, reliée à GND par le net tie NT0 |

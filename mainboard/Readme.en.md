@@ -128,6 +128,8 @@ Each phase (L1/L2/L3) has an identical set of components. Numbering follows the 
 | C44 | 10uF | 0603 | VCC (+3.3V net) filtering |
 | C4 | 100nF | 0603 | VCC bypass |
 | C6, C43 | 100nF | 0603 | AVCC bypass |
+| C46 | 100 nF | 0603 | OLED bypass at J31 |
+| C50–C55 | DNP | 0402 | Optional ADC input capacitors, A0 through A5 in order |
 | C5 | 100nF | 0603 | AREF bypass |
 | C45 | 100nF | 0603 | RFM69CW supply bypass (after FB2) |
 | C9 | 100nF | 0603 | /DTR to RESET coupling (auto-reset) |
@@ -231,9 +233,13 @@ Compatible with standard FTDI adapter pinout. TXO (adapter-to-MCU data) connects
 | Pin | Signal |
 |-----|--------|
 | 1 | GND |
-| 2 | AVCC |
+| 2 | VCC (+3.3V, JP0) |
 | 3 | SCL |
 | 4 | SDA |
+
+On the prototype layout J31 uses digital GND and VCC upstream of FB1. Pin 2 follows JP0 (3.3 V by default, 5 V in the alternate position). Check the display supply rating before changing JP0.
+
+Leave C50–C55 unpopulated for the baseline build. Each connects the ADC side of its 1 kΩ resistor to GNDA. C54 and C55 are on the sensing side of JP1 and JP2 so the OLED configuration disconnects them from I²C. If fitting trial values, recheck settling, phase and calibration before use.
 
 The I2C bus is shared on ATmega328P pins A4 (SDA) and A5 (SCL). In 3-phase mode, these pins are assigned to L3 voltage/current sensing -- the OLED display is then unavailable. Selection is made via solder jumpers **JP1** and **JP2**.
 
@@ -307,8 +313,8 @@ The voltage sensing branches (L1/L2/L3_SENSING) start after the fuses.
 |------|---------|-------|
 | +5V | 5V | PS1 output; UART_EXT pin 3 (mk2Wifi), DS18B20 connectors, pin 3 of J2--J13 through JP40, U1 input |
 | U1 output | 3.3V | Goes to VCC through JP0 (factory position); TP41 |
-| VCC (+3.3V net) | 3.3V (5V if JP0 is moved) | ATmega328P, RFM69CW (through FB2), pull-ups, LED40 |
-| AVCC | VCC filtered by FB1 | ATmega328P AVCC, LMV321A, OLED connector |
+| VCC (+3.3V net) | 3.3V (5V if JP0 is moved) | ATmega328P, RFM69CW (through FB2), pull-ups, LED40, J31 |
+| AVCC | VCC filtered by FB1 | ATmega328P AVCC, LMV321A |
 | VREF | 1.1V | Internal reference (AREF) buffered by the LMV321A |
 | GND | 0V | Ground |
 | AGND | 0V | Analog ground, tied to GND by the net tie NT0 |
