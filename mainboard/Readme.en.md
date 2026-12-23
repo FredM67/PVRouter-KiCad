@@ -112,7 +112,7 @@ Each phase (L1/L2/L3) has an identical set of components. Numbering follows the 
 | R101--R104 / R201--R204 / R301--R304 | 10K | 0603 | 50/50 dividers for VREF/2 bias (1 pair per V and I channel) |
 | C10 / C20 / C30 | 10uF | 0603 | Inline AC coupling, voltage channel (series between ZMPT101K burden and V bias junction — blocks DC, passes AC signal) |
 | C12 / C22 / C32 | 10uF | 0603 | Inline AC coupling, current channel (series between CT and I bias junction — blocks DC, passes AC signal) |
-| C11, C13 / C21, C23 / C31, C33 | 100nF | 0603 | Bypass capacitors, bias junction to AGND (C11/C21/C31 voltage, C13/C23/C33 current) |
+| C11, C13 / C21, C23 / C31, C33 | 100nF | 0603 | Bypass capacitors, bias junction to GND (C11/C21/C31 voltage, C13/C23/C33 current) |
 | D11, D12 / D21, D22 / D31, D32 | DF2B7AE | SOD-523 | TVS diodes on the ADC inputs (D11/D21/D31 voltage, D12/D22/D32 current) |
 | D13 / D23 / D33 | CDSOD323-T03C | SOD-323 + 2 through-holes | Bidirectional TVS diode across the CT input; the through-holes take the burden resistor |
 
@@ -128,8 +128,8 @@ Each phase (L1/L2/L3) has an identical set of components. Numbering follows the 
 | C44 | 10uF | 0603 | VCC (+3.3V net) filtering |
 | C4 | 100nF | 0603 | VCC bypass |
 | C6, C43 | 100nF | 0603 | AVCC bypass |
+| C47 | 4.7 µF, 10 V, X5R | 0603 | AVCC bulk decoupling in parallel with C6 |
 | C46 | 100 nF | 0603 | OLED bypass at J31 |
-| C50–C55 | DNP | 0402 | Optional ADC input capacitors, A0 through A5 in order |
 | C5 | 100nF | 0603 | AREF bypass |
 | C45 | 100nF | 0603 | RFM69CW supply bypass (after FB2) |
 | C9 | 100nF | 0603 | /DTR to RESET coupling (auto-reset) |
@@ -159,7 +159,6 @@ Each phase (L1/L2/L3) has an identical set of components. Numbering follows the 
 | JP40 (+5V Rail) | SolderJumper 2-pole | Puts +5V on pin 3 of the digital connectors J2--J13 |
 | JP41 (NSS) | SolderJumper 2-pole | Connects the RFM69CW chip select to D10 (close when the RF module is used) |
 | GND_LINK1 (GND_LINK) | Wire jumper, 0.75mm2 | Links the low-voltage GND to protective earth (open by default) |
-| NT0 | Net tie | Permanent GND--AGND link |
 
 ### Test points
 
@@ -237,9 +236,7 @@ Compatible with standard FTDI adapter pinout. TXO (adapter-to-MCU data) connects
 | 3 | SCL |
 | 4 | SDA |
 
-On the prototype layout J31 uses digital GND and VCC upstream of FB1. Pin 2 follows JP0 (3.3 V by default, 5 V in the alternate position). Check the display supply rating before changing JP0.
-
-Leave C50–C55 unpopulated for the baseline build. Each connects the ADC side of its 1 kΩ resistor to GNDA. C54 and C55 are on the sensing side of JP1 and JP2 so the OLED configuration disconnects them from I²C. If fitting trial values, recheck settling, phase and calibration before use.
+On the prototype layout J31 uses GND and VCC upstream of FB1. Pin 2 follows JP0 (3.3 V by default, 5 V in the alternate position). Check the display supply rating before changing JP0.
 
 The I2C bus is shared on ATmega328P pins A4 (SDA) and A5 (SCL). In 3-phase mode, these pins are assigned to L3 voltage/current sensing -- the OLED display is then unavailable. Selection is made via solder jumpers **JP1** and **JP2**.
 
@@ -248,7 +245,7 @@ The I2C bus is shared on ATmega328P pins A4 (SDA) and A5 (SCL). In 3-phase mode,
 | Pin | Signal |
 |-----|--------|
 | 1 | CT signal |
-| 2 | AGND |
+| 2 | GND |
 
 CT1 is used in both single-phase and 3-phase mode. In 3-phase mode, CT2 and CT3 measure L2 and L3. In single-phase mode, CT2 (A3) remains fully usable, for instance to measure the diverted current; CT3 is not available when JP2 routes A5 to I2C SCL.
 
@@ -316,8 +313,7 @@ The voltage sensing branches (L1/L2/L3_SENSING) start after the fuses.
 | VCC (+3.3V net) | 3.3V (5V if JP0 is moved) | ATmega328P, RFM69CW (through FB2), pull-ups, LED40, J31 |
 | AVCC | VCC filtered by FB1 | ATmega328P AVCC, LMV321A |
 | VREF | 1.1V | Internal reference (AREF) buffered by the LMV321A |
-| GND | 0V | Ground |
-| AGND | 0V | Analog ground, tied to GND by the net tie NT0 |
+| GND | 0V | Shared analog and digital ground on both copper layers |
 | Earth | -- | Protective earth (PWR1 pin 1); linked to GND only if GND_LINK is closed |
 
 ### Decoupling
@@ -326,7 +322,7 @@ The voltage sensing branches (L1/L2/L3_SENSING) start after the fuses.
 - C3 (220uF), C2, C40 (1uF): 5V filtering
 - C41 (4.7uF), C42 (100nF): U1 output
 - C44 (10uF), C4 (100nF): VCC
-- C6, C43 (100nF): AVCC; C5 (100nF): AREF
+- C6 and C43 (100 nF each) and C47 (4.7 µF) bypass AVCC after FB1. C6 sits closest to IC1 pin 20. C5 (100 nF) bypasses AREF.
 - C45 (100nF): RFM69CW supply
 - C7, C8 (22pF): crystal load capacitors for X1
 - FB1, FB2 (ferrites): AVCC and RFM69CW supply filtering
@@ -376,7 +372,7 @@ Two 10K resistors in series between VREF (1.1V) and GND:
 - I = 1.1V / 20K = 55uA
 - **P per 10K = 30uW** -- negligible
 
-The 10K value (Thevenin impedance 5K) meets the ATmega328P datasheet recommendation of ≤10K source impedance for the ADC 14pF S/H capacitor. A 100nF bypass capacitor (C11/C13 per phase) from the bias junction to AGND filters high-frequency noise without attenuating the 50Hz signal.
+The 10K value (Thevenin impedance 5K) meets the ATmega328P datasheet recommendation of ≤10K source impedance for the ADC 14pF S/H capacitor. A 100nF bypass capacitor (C11/C13 per phase) from the bias junction to GND filters high-frequency noise without attenuating the 50Hz signal.
 
 ### Other resistors
 
@@ -413,11 +409,11 @@ The board uses multiple net classes with specific clearance rules:
 | Surge | Raw mains + transients | PWR1 pins, GDT pads, fuse pads, Earth |
 | HV | Mains (post-protection) | L1/L2/L3_VOLTAGE, NEUTRAL, PS1 AC side |
 | HV Divider | Divider midpoints | Nets between HV resistors and sensing resistors |
-| Power | 5V/3.3V DC | +5V, +3.3V, GND, VCC |
+| Power | 5V/3.3V DC | +5V, +3.3V, VCC |
 | Low Power | Analog/signal | VREF, AVCC, op-amp nets |
 | CT | Low voltage | Current transformer signals |
 | ANT | RF | SMA connector to RFM69 module (~8mm trace) |
-| Gnd | Analog ground | AGND |
+| Gnd | Common ground | GND |
 | Default | Low voltage | General signals |
 
 HV clearance rules are defined in `3phaseDiverter.kicad_dru`. HV-to-LV clearance is 2.5mm; HV-to-HV Divider clearance is 1.0mm.

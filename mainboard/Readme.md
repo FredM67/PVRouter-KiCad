@@ -112,7 +112,7 @@ Chaque phase (L1/L2/L3) possède un ensemble identique de composants. La numéro
 | R101–R104 / R201–R204 / R301–R304 | 10K | 0603 | Diviseurs 50/50 pour polarisation à VREF/2 (1 paire par voie V et I) |
 | C10 / C20 / C30 | 10 µF | 0603 | Couplage AC série, voie tension (entre charge ZMPT101K et point de polarisation V — bloque le continu, passe le signal alternatif) |
 | C12 / C22 / C32 | 10 µF | 0603 | Couplage AC série, voie courant (entre CT et point de polarisation I — bloque le continu, passe le signal alternatif) |
-| C11, C13 / C21, C23 / C31, C33 | 100 nF | 0603 | Condensateurs de découplage, point de polarisation vers AGND (C11/C21/C31 tension, C13/C23/C33 courant) |
+| C11, C13 / C21, C23 / C31, C33 | 100 nF | 0603 | Condensateurs de découplage, point de polarisation vers GND (C11/C21/C31 tension, C13/C23/C33 courant) |
 | D11, D12 / D21, D22 / D31, D32 | DF2B7AE | SOD-523 | Diodes TVS sur les entrées ADC (D11/D21/D31 tension, D12/D22/D32 courant) |
 | D13 / D23 / D33 | CDSOD323-T03C | SOD-323 + 2 trous traversants | Diode TVS bidirectionnelle aux bornes de l’entrée CT ; les trous reçoivent la résistance de charge |
 
@@ -128,8 +128,8 @@ Chaque phase (L1/L2/L3) possède un ensemble identique de composants. La numéro
 | C44 | 10 µF | 0603 | Filtrage de VCC (réseau +3.3V) |
 | C4 | 100 nF | 0603 | Découplage de VCC |
 | C6, C43 | 100 nF | 0603 | Découplage d’AVCC |
+| C47 | 4,7 µF, 10 V, X5R | 0603 | Découplage d’AVCC en parallèle avec C6 |
 | C46 | 100 nF | 0603 | Découplage de l’écran sur J31 |
-| C50–C55 | DNP | 0402 | Condensateurs facultatifs des entrées ADC, de A0 à A5 dans cet ordre |
 | C5 | 100 nF | 0603 | Découplage d’AREF |
 | C45 | 100 nF | 0603 | Découplage de l’alimentation du RFM69CW (après FB2) |
 | C9 | 100 nF | 0603 | Couplage /DTR → RESET (réinitialisation automatique) |
@@ -159,7 +159,6 @@ Chaque phase (L1/L2/L3) possède un ensemble identique de composants. La numéro
 | JP40 (+5V Rail) | SolderJumper 2 pôles | Amène le +5 V sur la broche 3 des connecteurs numériques J2–J13 |
 | JP41 (NSS) | SolderJumper 2 pôles | Relie la sélection du RFM69CW à D10 (à fermer si le module RF est utilisé) |
 | GND_LINK1 (GND_LINK) | Cavalier fil 0,75 mm² | Relie la masse basse tension (GND) à la terre de protection (ouvert par défaut) |
-| NT0 | Net tie | Liaison permanente GND–AGND |
 
 ### Points de test
 
@@ -237,9 +236,7 @@ Brochage compatible avec les adaptateurs FTDI standard. TXO (données de l'adapt
 | 3 | SCL |
 | 4 | SDA |
 
-Sur le prototype, J31 utilise la masse numérique GND et VCC en amont de FB1. La tension de la broche 2 dépend de JP0 (3,3 V par défaut, 5 V dans l’autre position). Vérifier la tension admissible de l’écran avant de modifier JP0.
-
-Ne pas monter C50 à C55 pour les mesures de référence. Chaque condensateur relie à GNDA la sortie de sa résistance de 1 kΩ, côté ADC. C54 et C55 se trouvent côté mesure de JP1 et JP2, ce qui les déconnecte du bus I²C en mode OLED. Après un essai avec ces condensateurs, vérifier le temps d’établissement, le déphasage et l’étalonnage avant utilisation.
+Sur le prototype, J31 utilise la masse commune GND et VCC en amont de FB1. La tension de la broche 2 dépend de JP0 (3,3 V par défaut, 5 V dans l’autre position). Vérifier la tension admissible de l’écran avant de modifier JP0.
 
 Le bus I2C est partagé sur les broches A4 (SDA) et A5 (SCL) de l'ATmega328P. En mode triphasé, ces broches sont affectées à la mesure de tension/courant L3 — l'écran OLED n'est alors pas disponible. Le choix est effectué par les cavaliers **JP1** et **JP2**.
 
@@ -248,7 +245,7 @@ Le bus I2C est partagé sur les broches A4 (SDA) et A5 (SCL) de l'ATmega328P. En
 | Broche | Signal |
 |--------|--------|
 | 1 | Signal CT |
-| 2 | AGND |
+| 2 | GND |
 
 CT1 est utilisé en monophasé et en triphasé. En triphasé, CT2 et CT3 mesurent L2 et L3. En monophasé, CT2 (A3) reste entièrement utilisable, par exemple pour mesurer le courant routé ; CT3 n’est pas disponible quand JP2 relie A5 à I2C SCL.
 
@@ -316,8 +313,7 @@ Les branches de mesure de tension (L1/L2/L3_SENSING) partent après les fusibles
 | VCC (réseau +3.3V) | 3,3 V (5 V si JP0 est déplacé) | ATmega328P, RFM69CW (via FB2), pull-ups, LED40, J31 |
 | AVCC | VCC filtré par FB1 | AVCC de l’ATmega328P, LMV321A |
 | VREF | 1,1 V | Référence interne (AREF) bufferisée par le LMV321A |
-| GND | 0 V | Masse |
-| AGND | 0 V | Masse analogique, reliée à GND par le net tie NT0 |
+| GND | 0 V | Masse commune aux circuits analogiques et numériques sur les deux couches de cuivre |
 | Terre | – | Terre de protection (PWR1 broche 1) ; reliée à GND seulement si GND_LINK est fermé |
 
 ### Découplage
@@ -326,7 +322,7 @@ Les branches de mesure de tension (L1/L2/L3_SENSING) partent après les fusibles
 - C3 (220 µF), C2, C40 (1 µF) : filtrage 5 V
 - C41 (4,7 µF), C42 (100 nF) : sortie de U1
 - C44 (10 µF), C4 (100 nF) : VCC
-- C6, C43 (100 nF) : AVCC ; C5 (100 nF) : AREF
+- C6 et C43 (100 nF chacun) et C47 (4,7 µF) découplent AVCC en aval de FB1. C6 est au plus près de la broche 20 de IC1. C5 (100 nF) découple AREF.
 - C45 (100 nF) : alimentation du RFM69CW
 - C7, C8 (22 pF) : condensateurs de charge du quartz X1
 - FB1, FB2 (ferrites) : filtrage d’AVCC et de l’alimentation du RFM69CW
@@ -376,7 +372,7 @@ Deux résistances de 10K en série entre VREF (1,1 V) et GND :
 - I = 1,1 V / 20K = 55 µA
 - **P par 10K = 30 µW** — négligeable
 
-La valeur de 10K (impédance Thévenin 5K) respecte la recommandation du datasheet ATmega328P (≤ 10K d’impédance source pour le condensateur S/H de 14 pF de l’ADC). Un condensateur de découplage de 100 nF (C11/C13 par phase) entre le point de polarisation et AGND filtre le bruit haute fréquence sans atténuer le signal à 50 Hz.
+La valeur de 10K (impédance Thévenin 5K) respecte la recommandation du datasheet ATmega328P (≤ 10K d’impédance source pour le condensateur S/H de 14 pF de l’ADC). Un condensateur de découplage de 100 nF (C11/C13 par phase) entre le point de polarisation et GND filtre le bruit haute fréquence sans atténuer le signal à 50 Hz.
 
 ### Autres résistances
 
@@ -413,11 +409,11 @@ La carte utilise plusieurs classes de réseau avec des règles d'isolement spéc
 | Surge | Secteur brut + transitoires | Broches PWR1, pastilles GDT, pastilles fusibles, Terre |
 | HV | Secteur (après protection) | L1/L2/L3_VOLTAGE, NEUTRAL, PS1 côté AC |
 | HV Divider | Points médians diviseurs | Réseau entre résistances HV et résistances de mesure |
-| Power | 5 V / 3,3 V DC | +5 V, +3,3 V, GND, VCC |
+| Power | 5 V / 3,3 V DC | +5 V, +3,3 V, VCC |
 | Low Power | Analogique / signal | VREF, AVCC, réseaux ampli-op |
 | CT | Basse tension | Signaux transformateurs de courant |
 | ANT | RF | Connecteur SMA vers module RFM69 (~8 mm de piste) |
-| Gnd | Masse analogique | AGND |
+| Gnd | Masse commune | GND |
 | Default | Basse tension | Signaux généraux |
 
 Les règles d'isolement HV sont définies dans `3phaseDiverter.kicad_dru`. L'isolement HV–LV est de 2,5 mm ; l'isolement HV–HV Divider est de 1,0 mm.

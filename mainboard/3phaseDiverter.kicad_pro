@@ -882,10 +882,6 @@
         "pattern": "Net-(CN1-Pad1)"
       },
       {
-        "netclass": "Gnd",
-        "pattern": "AGND"
-      },
-      {
         "netclass": "Power",
         "pattern": "VCC"
       },
