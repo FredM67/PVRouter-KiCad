@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "8.0")
 	(layer "F.Cu")
-	(descr "Current-compensated Chokes, Schaffner, RN214-04, 15.5mmx23.0mm https://www.schaffner.com/products/download/product/datasheet/rn-series-common-mode-chokes-new/")
+	(descr "Schaffner RN114 and RN214 common-mode chokes, dual through-hole pattern")
 	(tags "chokes schaffner tht")
 	(property "Reference" "REF**"
 		(at 0 -8.5 0)
@@ -738,7 +738,7 @@
 	(pad "1" thru_hole rect
 		(at -4 -1.5)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "7ac4a8a1-6a7e-463b-8006-0a467e05b9a5")
@@ -746,7 +746,7 @@
 	(pad "1" thru_hole rect
 		(at -0.25 -0.25)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "6311f740-1a59-45fc-8e3a-eda7469427aa")
@@ -754,7 +754,7 @@
 	(pad "2" thru_hole circle
 		(at 12.25 -0.25)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "89d57ac6-8bf8-4a67-9eed-3ecf723f64b1")
@@ -762,7 +762,7 @@
 	(pad "2" thru_hole circle
 		(at 16.1 -1.5)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "b82f3029-5a9c-46f0-b169-9008e4f0b4df")
@@ -770,7 +770,7 @@
 	(pad "3" thru_hole circle
 		(at -4 11)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "54f07551-5278-46ec-af17-4cd2f79cf75e")
@@ -778,7 +778,7 @@
 	(pad "3" thru_hole circle
 		(at -0.25 9.75)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "b054c1f7-a1ec-4f08-a869-a3fe3c964e00")
@@ -786,7 +786,7 @@
 	(pad "4" thru_hole circle
 		(at 12.25 9.75)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "fe1dea9a-ebda-4c59-9baa-5650e6b33990")
@@ -794,20 +794,32 @@
 	(pad "4" thru_hole circle
 		(at 16.1 11)
 		(size 2 2)
-		(drill 0.9)
+		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "c1bfe41c-609e-4363-a307-c3a4caf913ee")
 	)
-	(model "${KISYS3DMOD}/Inductor_THT.3dshapes/Choke_Schaffner_RN214-04-15.5x23.0mm.wrl"
+	(model "${KIPRJMOD}/../KiCad/3dmodels/RN214-x-02.stp"
 		(offset
-			(xyz 0 0 0)
+			(xyz 6 -4.75 24.6)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz 180 0 90)
+		)
+	)
+	(model "${KIPRJMOD}/../KiCad/3dmodels/RN114-x-02.stp"
+		(hide yes)
+		(offset
+			(xyz 6.05 -4.75 13.2)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 180 0 90)
 		)
 	)
 )

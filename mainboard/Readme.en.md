@@ -74,11 +74,13 @@ Key features:
 | GM1--GM3 | 320V | THT (IsoM3300BL2) | Hybrid varistors (MOV + GDT in one package), phase to neutral (3x) |
 | RV0--RV3 | 300V | THT, radial (MOV14D471K) | Varistors, each in series with the GDT of the same number, conductor to earth (4x, **optional**) |
 | GDT0--GDT3 | 2093-300-SM-RPLF | SMD | Gas discharge tubes, in series with RV0--RV3 (4x, **optional**, soldered by the user) |
-| FL1 | RN214-0.3-02-47M | THT (Schaffner RNx14) | Common-mode choke in front of PS1 |
-| D1 | SMBJ7.0A | SMB | TVS diode across the 5V rail |
+| FL1 | RN214-0.3-02-47M / RN114-0.3-02-47M | THT (Schaffner RNx14, 47 mH, 0.3 A) | Common-mode choke in front of PS1 |
+| D1 | SMBJ7.0A | SMB | TVS diode across the 5V rail (Hongjiacheng, JLCPCB C19077563) |
 | D11 / D21 / D31 | DF2B7AE | SOD-523 | TVS diodes on the voltage ADC inputs (A0, A2, A4') |
 | D12 / D22 / D32 | DF2B7AE | SOD-523 | TVS diodes on the current ADC inputs (A1, A3, A5') |
 | D13 / D23 / D33 | CDSOD323-T03C | SOD-323, footprint with two extra through-holes (P12.70mm) | Bidirectional TVS diodes across the CT inputs; the two through-holes take the axial burden resistor of a current-output CT |
+
+For automated placement of D13, D23, D33 or RF1, export all footprint types and filter the CSV against the assembly BOM. KiCad’s SMD-only option omits these mixed footprints. The diode origins are centred between the SMD pads.
 
 RVx and GDTx only work as a pair: the varistor and the GDT are in series between a conductor and earth.
 
@@ -105,14 +107,14 @@ Each phase (L1/L2/L3) has an identical set of components. Numbering follows the 
 | Ref (L1 / L2 / L3) | Value | Package | Description |
 |----------------------|-------|---------|-------------|
 | R10--R15 / R20--R25 / R30--R35 | 20K | 1206 | ZMPT101K primary series resistors (6x in series per phase, converts mains voltage to ~2mA) |
-| R16 / R26 / R36 | 150R | 0603 SMD or THT (R_PTH_SMD footprint) | ZMPT101K burden resistor (converts 2mA output to voltage); the mixed footprint takes a second resistor in parallel |
+| R16 / R26 / R36 | 150 Ω | 0603 | ZMPT101K secondary burden resistor |
 | R17 / R27 / R37 | 1K | 0603 | Series resistor to the voltage ADC input (A0, A2, A4') |
 | R19 / R29 / R39 | 1K | 0603 | Series resistor to the current ADC input (A1, A3, A5') |
 | R18 / R28 / R38 (schematic only) | depends on the CT | Axial, in the two through-holes of the D13 / D23 / D33 footprint | Burden resistor of a current-output CT; not fitted, soldered by the user when needed |
 | R101--R104 / R201--R204 / R301--R304 | 10K | 0603 | 50/50 dividers for VREF/2 bias (1 pair per V and I channel) |
 | C10 / C20 / C30 | 10uF | 0603 | Inline AC coupling, voltage channel (series between ZMPT101K burden and V bias junction — blocks DC, passes AC signal) |
 | C12 / C22 / C32 | 10uF | 0603 | Inline AC coupling, current channel (series between CT and I bias junction — blocks DC, passes AC signal) |
-| C11, C13 / C21, C23 / C31, C33 | 100nF | 0603 | Bypass capacitors, bias junction to GND (C11/C21/C31 voltage, C13/C23/C33 current) |
+| C11, C13 / C21, C23 / C31, C33 | 10 nF, 50 V, X7R, ±10% | 0402 | ADC input filters at IC1 pins 23–28 (Samsung CL05B103KB5NNNC, JLCPCB Basic C15195) |
 | D11, D12 / D21, D22 / D31, D32 | DF2B7AE | SOD-523 | TVS diodes on the ADC inputs (D11/D21/D31 voltage, D12/D22/D32 current) |
 | D13 / D23 / D33 | CDSOD323-T03C | SOD-323 + 2 through-holes | Bidirectional TVS diode across the CT input; the through-holes take the burden resistor |
 
@@ -128,7 +130,7 @@ Each phase (L1/L2/L3) has an identical set of components. Numbering follows the 
 | C44 | 10uF | 0603 | VCC (+3.3V net) filtering |
 | C4 | 100nF | 0603 | VCC bypass |
 | C6, C43 | 100nF | 0603 | AVCC bypass |
-| C47 | 4.7 µF, 10 V, X5R | 0603 | AVCC bulk decoupling in parallel with C6 |
+| C47 | 4.7 µF, 16 V, X5R, ±10% | 0603 | AVCC bulk decoupling in parallel with C6 (Samsung CL10A475KO8NNNC, JLCPCB Basic C19666) |
 | C46 | 100 nF | 0603 | OLED bypass at J31 |
 | C5 | 100nF | 0603 | AREF bypass |
 | C45 | 100nF | 0603 | RFM69CW supply bypass (after FB2) |
@@ -240,6 +242,8 @@ On the prototype layout J31 uses GND and VCC upstream of FB1. Pin 2 follows JP0 
 
 The I2C bus is shared on ATmega328P pins A4 (SDA) and A5 (SCL). In 3-phase mode, these pins are assigned to L3 voltage/current sensing -- the OLED display is then unavailable. Selection is made via solder jumpers **JP1** and **JP2**.
 
+**OLED conversion** — Remove C31 and C33 or omit them during assembly. They connect directly to A4 and A5, so changing the jumpers alone leaves 10 nF on each I²C line. With power disconnected, open the 1–2 links on JP1 and JP2 before soldering 2–3. Restore both capacitors and the original jumper positions for three-phase sensing.
+
 ### CT1 / CT2 / CT3 -- Current transformers (1x2 Molex SL)
 
 | Pin | Signal |
@@ -343,6 +347,8 @@ At 230V nominal, the three phases dissipate 3 x 441 = **1.32W** in the divider c
 
 ### ZMPT101K burden resistor (R16 / R26 / R36 -- 150R)
 
+Each phase uses one 150 Ω 0603 resistor between the ZMPT101K secondary and GND. This revision has no cuttable bridge or axial resistor holes at R16, R26 or R36. A different burden requires replacing the 0603 resistor. The optional holes at D13, D23 and D33 are for the current transformers.
+
 Secondary current = primary current (1:1 ratio). At 230V: I = 1.917mA.
 - P = (1.917mA)^2 x 150 = **0.55mW** -- negligible
 
@@ -372,7 +378,11 @@ Two 10K resistors in series between VREF (1.1V) and GND:
 - I = 1.1V / 20K = 55uA
 - **P per 10K = 30uW** -- negligible
 
-The 10K value (Thevenin impedance 5K) meets the ATmega328P datasheet recommendation of ≤10K source impedance for the ADC 14pF S/H capacitor. A 100nF bypass capacitor (C11/C13 per phase) from the bias junction to GND filters high-frequency noise without attenuating the 50Hz signal.
+The 10K value (Thevenin impedance 5K) meets the ATmega328P datasheet recommendation of ≤10K source impedance for the ADC 14pF S/H capacitor.
+
+### ADC input filters
+
+C11, C13, C21, C23, C31 and C33 connect A0 through A5 respectively to GND, after the 1 kΩ series resistors. All six are fitted by default. For OLED use, omit C31 and C33. Check calibration and phase compensation on the revised board.
 
 ### Other resistors
 
@@ -428,7 +438,7 @@ See the [Configuration](#configuration) table of the BOM: JP0 (V sel.), JP1 (SDA
 
 All SMD components are assembled in production regardless of configuration, except the optional gas discharge tubes GDT0--GDT3. Single-phase vs 3-phase selection is done via solder jumpers and connector choice.
 
-In **single-phase** mode, solder jumpers JP1 and JP2 are set to I2C position (SDA/SCL), enabling the OLED display: they come pre-connected to the L3 sensing lines used in 3-phase mode, so that link must be cut and the I2C side bridged. A 3-way PWR1 connector variant is provided (Earth, Neutral, L1). CT1 measures the grid current; CT2 can be connected as well, its input being fully assembled (the single-phase firmware uses it to measure the diverted energy).
+For **single-phase** operation without an OLED, leave JP1 and JP2 in their factory state (pads 1–2 linked). To use the OLED, disconnect power, remove C31 and C33, cut the copper link between pads 1 and 2 on each jumper and bridge pads 2 and 3 with solder. A 3-way PWR1 connector variant is provided (Earth, Neutral, L1). CT1 measures the grid current; CT2 can be connected as well, its input being fully assembled (the single-phase firmware uses it to measure the diverted energy).
 
 In **3-phase** mode, solder jumpers JP1 and JP2 are set to L3 sensing (A4'/A5' position), which disables the OLED display. The 5-way PWR1 connector is used and all three CTs are connected.
 

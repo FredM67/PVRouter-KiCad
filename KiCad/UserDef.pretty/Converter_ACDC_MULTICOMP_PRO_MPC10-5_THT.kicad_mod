@@ -137,7 +137,7 @@
 		)
 	)
 	(pad "1" thru_hole roundrect
-		(at 0 19)
+		(at 0 0)
 		(size 2.5 2.5)
 		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
@@ -146,14 +146,14 @@
 		(uuid "8db38078-9288-48e5-bbfe-f60363fa0309")
 	)
 	(pad "2" thru_hole circle
-		(at 0 0)
+		(at 0 19)
 		(size 2.5 2.5)
 		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "91f653a3-0239-4315-ad6f-e0aa664ab71b")
 	)
-	(pad "3" thru_hole circle
+	(pad "6" thru_hole circle
 		(at 33 0)
 		(size 2.5 2.5)
 		(drill 1.5)
@@ -170,7 +170,7 @@
 		(uuid "c12509d3-6015-48fe-93d7-077394cf70b6")
 	)
 	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Converter_ACDC.3dshapes/Converter_ACDC_TRACO_TMF_051xx_THT.step"
+	(model "${KIPRJMOD}/../KiCad/3dmodels/MPC10-5-envelope.step"
 		(offset
 			(xyz 0 0 0)
 		)

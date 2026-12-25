@@ -74,11 +74,13 @@ Caractéristiques principales :
 | GM1–GM3 | 320 V | Traversant (IsoM3300BL2) | Varistances hybrides (MOV + GDT dans un même boîtier), entre phase et neutre (3×) |
 | RV0–RV3 | 300 V | Traversant, radial (MOV14D471K) | Varistances, chacune en série avec l’éclateur de même numéro, entre un conducteur et la terre (4×, **optionnelles**) |
 | GDT0–GDT3 | 2093-300-SM-RPLF | CMS | Éclateurs à gaz, en série avec RV0–RV3 (4×, **optionnels**, soudés par l’utilisateur) |
-| FL1 | RN214-0.3-02-47M | Traversant (Schaffner RNx14) | Self de mode commun en amont de PS1 |
-| D1 | SMBJ7.0A | SMB | Diode TVS sur le rail 5 V |
+| FL1 | RN214-0.3-02-47M / RN114-0.3-02-47M | Traversant (Schaffner RNx14, 47 mH, 0,3 A) | Self de mode commun en amont de PS1 |
+| D1 | SMBJ7.0A | SMB | Diode TVS sur le rail 5 V (Hongjiacheng, JLCPCB C19077563) |
 | D11 / D21 / D31 | DF2B7AE | SOD-523 | Diodes TVS sur les entrées ADC tension (A0, A2, A4') |
 | D12 / D22 / D32 | DF2B7AE | SOD-523 | Diodes TVS sur les entrées ADC courant (A1, A3, A5') |
 | D13 / D23 / D33 | CDSOD323-T03C | SOD-323, empreinte avec deux trous traversants (pas de 12,70 mm) | Diodes TVS bidirectionnelles aux bornes des entrées CT ; les deux trous reçoivent la résistance de charge axiale d’un CT à sortie courant |
+
+Pour la pose automatique de D13, D23, D33 ou RF1, exporter tous les types d’empreintes puis filtrer le CSV selon la nomenclature d’assemblage. L’option CMS uniquement de KiCad omet ces empreintes mixtes. L’origine de chaque diode est centrée entre les pastilles CMS.
 
 Les RVx et GDTx ne fonctionnent que par paire : la varistance et l’éclateur sont en série entre un conducteur et la terre.
 
@@ -105,14 +107,14 @@ Chaque phase (L1/L2/L3) possède un ensemble identique de composants. La numéro
 | Réf (L1 / L2 / L3) | Valeur | Boîtier | Description |
 |----------------------|--------|---------|-------------|
 | R10–R15 / R20–R25 / R30–R35 | 20K | 1206 | Résistances série primaire ZMPT101K (6× en série par phase, conversion tension secteur → ~2 mA) |
-| R16 / R26 / R36 | 150R | CMS 0603 ou traversant (empreinte R_PTH_SMD) | Résistance de charge ZMPT101K (conversion courant 2 mA → tension) ; l’empreinte mixte accepte une seconde résistance en parallèle |
+| R16 / R26 / R36 | 150 Ω | 0603 | Résistance de charge du secondaire du ZMPT101K |
 | R17 / R27 / R37 | 1K | 0603 | Résistance série vers l’entrée ADC tension (A0, A2, A4') |
 | R19 / R29 / R39 | 1K | 0603 | Résistance série vers l’entrée ADC courant (A1, A3, A5') |
 | R18 / R28 / R38 (schéma seulement) | selon le CT | Axiale, dans les deux trous traversants de l’empreinte de D13 / D23 / D33 | Résistance de charge d’un CT à sortie courant ; non montée, soudée par l’utilisateur si besoin |
 | R101–R104 / R201–R204 / R301–R304 | 10K | 0603 | Diviseurs 50/50 pour polarisation à VREF/2 (1 paire par voie V et I) |
 | C10 / C20 / C30 | 10 µF | 0603 | Couplage AC série, voie tension (entre charge ZMPT101K et point de polarisation V — bloque le continu, passe le signal alternatif) |
 | C12 / C22 / C32 | 10 µF | 0603 | Couplage AC série, voie courant (entre CT et point de polarisation I — bloque le continu, passe le signal alternatif) |
-| C11, C13 / C21, C23 / C31, C33 | 100 nF | 0603 | Condensateurs de découplage, point de polarisation vers GND (C11/C21/C31 tension, C13/C23/C33 courant) |
+| C11, C13 / C21, C23 / C31, C33 | 10 nF, 50 V, X7R, ±10% | 0402 | Filtres des entrées ADC aux broches 23 à 28 de IC1 (Samsung CL05B103KB5NNNC, JLCPCB Basic C15195) |
 | D11, D12 / D21, D22 / D31, D32 | DF2B7AE | SOD-523 | Diodes TVS sur les entrées ADC (D11/D21/D31 tension, D12/D22/D32 courant) |
 | D13 / D23 / D33 | CDSOD323-T03C | SOD-323 + 2 trous traversants | Diode TVS bidirectionnelle aux bornes de l’entrée CT ; les trous reçoivent la résistance de charge |
 
@@ -128,7 +130,7 @@ Chaque phase (L1/L2/L3) possède un ensemble identique de composants. La numéro
 | C44 | 10 µF | 0603 | Filtrage de VCC (réseau +3.3V) |
 | C4 | 100 nF | 0603 | Découplage de VCC |
 | C6, C43 | 100 nF | 0603 | Découplage d’AVCC |
-| C47 | 4,7 µF, 10 V, X5R | 0603 | Découplage d’AVCC en parallèle avec C6 |
+| C47 | 4,7 µF, 16 V, X5R, ±10% | 0603 | Découplage d’AVCC en parallèle avec C6 (Samsung CL10A475KO8NNNC, JLCPCB Basic C19666) |
 | C46 | 100 nF | 0603 | Découplage de l’écran sur J31 |
 | C5 | 100 nF | 0603 | Découplage d’AREF |
 | C45 | 100 nF | 0603 | Découplage de l’alimentation du RFM69CW (après FB2) |
@@ -240,6 +242,8 @@ Sur le prototype, J31 utilise la masse commune GND et VCC en amont de FB1. La te
 
 Le bus I2C est partagé sur les broches A4 (SDA) et A5 (SCL) de l'ATmega328P. En mode triphasé, ces broches sont affectées à la mesure de tension/courant L3 — l'écran OLED n'est alors pas disponible. Le choix est effectué par les cavaliers **JP1** et **JP2**.
 
+**Conversion OLED** — Retirer C31 et C33 ou omettre leur montage. Ces condensateurs sont reliés directement à A4 et A5. Changer uniquement les cavaliers laisse donc 10 nF sur chaque ligne I²C. Hors tension, couper les ponts 1–2 de JP1 et JP2 avant de souder 2–3. Pour revenir au triphasé, remonter les deux condensateurs et rétablir les positions initiales des cavaliers.
+
 ### CT1 / CT2 / CT3 — Transformateurs de courant (1×2 Molex SL)
 
 | Broche | Signal |
@@ -343,6 +347,8 @@ La tension de référence ADC est la référence interne 1,1 V de l'ATmega328P,
 
 ### Résistance de charge ZMPT101K (R16 / R26 / R36 — 150 R)
 
+Chaque phase utilise une résistance CMS 0603 de 150 Ω entre le secondaire du ZMPT101K et la masse. Cette révision ne comporte ni pont à couper ni trous pour une résistance axiale sur R16, R26 ou R36. Pour changer la charge, il faut remplacer la résistance CMS. Les trous de D13, D23 et D33 sont réservés aux transformateurs de courant.
+
 Courant secondaire = courant primaire (rapport 1 : 1). À 230 V : I = 1,917 mA.
 - P = (1,917 mA)² × 150 = **0,55 mW** — négligeable
 
@@ -372,7 +378,11 @@ Deux résistances de 10K en série entre VREF (1,1 V) et GND :
 - I = 1,1 V / 20K = 55 µA
 - **P par 10K = 30 µW** — négligeable
 
-La valeur de 10K (impédance Thévenin 5K) respecte la recommandation du datasheet ATmega328P (≤ 10K d’impédance source pour le condensateur S/H de 14 pF de l’ADC). Un condensateur de découplage de 100 nF (C11/C13 par phase) entre le point de polarisation et GND filtre le bruit haute fréquence sans atténuer le signal à 50 Hz.
+La valeur de 10K (impédance Thévenin 5K) respecte la recommandation du datasheet ATmega328P (≤ 10K d’impédance source pour le condensateur S/H de 14 pF de l’ADC).
+
+### Filtres des entrées ADC
+
+C11, C13, C21, C23, C31 et C33 relient respectivement A0 à A5 à GND en aval des résistances série de 1 kΩ. Les six sont montés par défaut. Pour un écran OLED, omettre C31 et C33. Vérifier l’étalonnage et la compensation du déphasage sur la carte modifiée.
 
 ### Autres résistances
 
@@ -428,7 +438,7 @@ Voir le tableau [Configuration](#configuration) de la nomenclature : JP0 (V sel
 
 Tous les composants CMS sont assemblés en production, quelle que soit la configuration, sauf les éclateurs à gaz optionnels GDT0–GDT3. La sélection monophasé/triphasé se fait par les cavaliers de soudure et le choix des connecteurs.
 
-En **monophasé**, les cavaliers JP1 et JP2 sont configurés en position I2C (SDA/SCL), ce qui permet l'utilisation de l'écran OLED : ils sont reliés d'usine aux lignes de mesure L3 du triphasé, il faut donc couper cette liaison et ponter le côté I2C. Un connecteur PWR1 3 voies est fourni (Terre, Neutre, L1). CT1 mesure le courant du réseau ; CT2 peut aussi être raccordé, son entrée étant entièrement câblée (le firmware monophasé s'en sert pour mesurer l'énergie routée).
+En **monophasé** sans écran OLED, laisser JP1 et JP2 dans leur état d’usine (pastilles 1 et 2 reliées). Pour utiliser l’écran OLED, mettre la carte hors tension, retirer C31 et C33, couper le pont de cuivre entre les pastilles 1 et 2 de chaque cavalier puis souder les pastilles 2 et 3 ensemble. Un connecteur PWR1 3 voies est fourni (Terre, Neutre, L1). CT1 mesure le courant du réseau ; CT2 peut aussi être raccordé, son entrée étant entièrement câblée (le firmware monophasé s'en sert pour mesurer l'énergie routée).
 
 En **triphasé**, les cavaliers JP1 et JP2 sont configurés pour les mesures L3 (position A4'/A5'), ce qui désactive l'afficheur OLED. Le connecteur PWR1 5 voies est utilisé et les trois CT sont raccordés.
 
