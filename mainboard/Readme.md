@@ -123,7 +123,7 @@ Chaque phase (L1/L2/L3) possède un ensemble identique de composants. La numéro
 | Réf | Valeur | Boîtier | Description |
 |-----|--------|---------|-------------|
 | C1 | 1 µF 310 VAC | Film, traversant | Condensateur X2 entre L1 et neutre, en amont de FL1 |
-| C3 | 220 µF 16 V | Électrolytique CMS 6,3×7,7 | Filtrage de la sortie 5 V |
+| C3 | 220 µF 16 V | Électrolytique CMS 6,3×7,7 | Filtrage de la sortie 5 V (KNSCHA RVT220UF16V67RV0015, JLCPCB C2887273) |
 | C2, C40 | 1 µF | 0603 | Filtrage 5 V |
 | C41 | 4,7 µF | 0603 | Filtrage de la sortie de U1 |
 | C42 | 100 nF | 0603 | Découplage de la sortie de U1 |

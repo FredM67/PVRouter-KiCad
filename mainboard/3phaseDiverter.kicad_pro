@@ -40,8 +40,8 @@
         "other_text_upright": false,
         "pads": {
           "drill": 0.0,
-          "height": 0.95,
-          "width": 1.05
+          "height": 2.6,
+          "width": 4.3
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -699,7 +699,11 @@
       "version": 5
     },
     "net_colors": {},
-    "netclass_assignments": {},
+    "netclass_assignments": {
+      "/+5V_RAW": [
+        "Power"
+      ]
+    },
     "netclass_patterns": [
       {
         "netclass": "Surge",

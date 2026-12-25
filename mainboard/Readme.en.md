@@ -123,7 +123,7 @@ Each phase (L1/L2/L3) has an identical set of components. Numbering follows the 
 | Ref | Value | Package | Description |
 |-----|-------|---------|-------------|
 | C1 | 1uF 310VAC | Film, THT | X2 mains capacitor across L1 and neutral, in front of FL1 |
-| C3 | 220uF 16V | SMD electrolytic 6.3x7.7 | 5V output filtering |
+| C3 | 220uF 16V | SMD electrolytic 6.3x7.7 | 5V output filtering (KNSCHA RVT220UF16V67RV0015, JLCPCB C2887273) |
 | C2, C40 | 1uF | 0603 | 5V filtering |
 | C41 | 4.7uF | 0603 | U1 output filtering |
 | C42 | 100nF | 0603 | U1 output bypass |
