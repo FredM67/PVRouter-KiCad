@@ -320,6 +320,14 @@ Les branches de mesure de tension (L1/L2/L3_SENSING) partent après les fusibles
 | GND | 0 V | Masse commune aux circuits analogiques et numériques sur les deux couches de cuivre |
 | Terre | – | Terre de protection (PWR1 broche 1) ; reliée à GND seulement si GND_LINK est fermé |
 
+### Circulation du courant
+
+![Carte animée de la circulation du courant sur la carte principale](assets/current-flow.gif)
+
+Le secteur, le +5 V et le +3,3 V sont en bleu, le retour GND en orange ; plus le cuivre est clair, plus le courant par mm de largeur est élevé. Cas de charge : module mk2Wifi-C6 à 350 mA, autres charges à leur pic supposé, JP40 ouvert (0,48 A sur le rail +5 V). Pour le secteur, les points montrent la demi-alternance où L1 est positive.
+
+Les valeurs sont calculées à partir de charges estimées avec un modèle en courant continu (cuivre 35 µm), et non mesurées.
+
 ### Découplage
 
 - C1 (1 µF 310 VAC, X2) : filtrage côté secteur, entre L1 et neutre

@@ -320,6 +320,14 @@ The voltage sensing branches (L1/L2/L3_SENSING) start after the fuses.
 | GND | 0V | Shared analog and digital ground on both copper layers |
 | Earth | -- | Protective earth (PWR1 pin 1); linked to GND only if GND_LINK is closed |
 
+### Current flow
+
+![Animated map of the current flow on the mainboard](assets/current-flow.gif)
+
+Mains, +5V and +3.3V are shown in blue and the GND return in orange; lighter copper carries more current per mm of width. Load case: mk2Wifi-C6 module at 350 mA, other loads at their assumed peak, JP40 open (0.48 A on the +5V rail). For mains, the dots show the half-cycle where L1 is positive.
+
+The values are computed from estimated loads with a DC model (1 oz copper), not measured.
+
 ### Decoupling
 
 - C1 (1uF 310VAC, X2): mains-side filtering, across L1 and neutral
