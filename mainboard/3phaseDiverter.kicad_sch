@@ -1476,171 +1476,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:FerriteBead"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "FB"
-				(at -3.81 0.635 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "FerriteBead"
-				(at 3.81 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Ferrite bead"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "L ferrite bead inductor filter"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "FerriteBead_0_1"
-				(polyline
-					(pts
-						(xy -2.7686 0.4064) (xy -1.7018 2.2606) (xy 2.7686 -0.3048) (xy 1.6764 -2.159) (xy -2.7686 0.4064)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.27) (xy 0 1.2954)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 -1.2192)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "FerriteBead_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:Fuse"
 			(pin_numbers
 				(hide yes)
@@ -10592,16 +10427,6 @@
 		)
 		(uuid "024b435d-49dc-4f35-8968-1b8a787f1b44")
 	)
-	(text "OLED: remove C31 and C33"
-		(exclude_from_sim no)
-		(at 278.765 152.4 0)
-		(effects
-			(font
-				(size 1.3 1.3)
-			)
-		)
-		(uuid "06d00804-db52-4ad1-9ca1-07097442d033")
-	)
 	(text "Trip at 5.60 V nominal"
 		(exclude_from_sim no)
 		(at 135.89 242.57 0)
@@ -18416,7 +18241,7 @@
 		)
 		(uuid "5b6ba220-babb-472a-93d9-41bf744c093e")
 	)
-	(label "unconnected-(RF1-DI01{slash}FFIT-PadFFIT)_1_1_1_1"
+	(label "unconnected-(RF1-DI01{slash}FFIT-PadFFIT)_1_1_1_1_1"
 		(at 287.02 227.33 0)
 		(effects
 			(font
@@ -18907,7 +18732,7 @@
 			)
 		)
 	)
-	(global_label "A4"
+	(global_label "A4'"
 		(shape input)
 		(at 276.86 160.02 0)
 		(fields_autoplaced yes)
@@ -18919,7 +18744,7 @@
 		)
 		(uuid "479916c5-00fa-4c10-bfb8-dca959c7b1d3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 281.5712 159.9406 0)
+			(at 282.7481 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19027,7 +18852,7 @@
 			)
 		)
 	)
-	(global_label "A5"
+	(global_label "A5'"
 		(shape input)
 		(at 294.64 160.02 0)
 		(fields_autoplaced yes)
@@ -22762,7 +22587,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm_NumberLabels"
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
 			(at 292.1 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -22785,17 +22610,6 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.1 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usine" ""
 			(at 292.1 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -34630,7 +34444,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm_NumberLabels"
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm"
 			(at 287.02 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -34653,17 +34467,6 @@
 			)
 		)
 		(property "Description" ""
-			(at 287.02 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usine" ""
 			(at 287.02 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -38978,8 +38781,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
-		(at 245.11 201.93 90)
+		(lib_id "PCM_Device_AKL:Ferrite_Bead")
+		(at 245.11 201.93 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -38987,10 +38791,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "99a00f9c-2ae0-4107-92b5-34abf6bee6ff")
 		(property "Reference" "FB2"
-			(at 245.0592 195.58 90)
+			(at 245.11 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39000,7 +38803,7 @@
 			)
 		)
 		(property "Value" "FerriteBead"
-			(at 245.0592 198.12 90)
+			(at 245.11 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39010,7 +38813,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 245.11 203.708 90)
+			(at 245.11 205.232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39021,7 +38824,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 245.11 201.93 0)
+			(at 245.11 201.93 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39031,8 +38834,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Ferrite bead, Alternate KiCAD Library"
 			(at 245.11 201.93 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
